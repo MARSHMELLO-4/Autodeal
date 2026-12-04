@@ -38,6 +38,10 @@ public class SecurityConfig {
                                 "/api/subscribers/**"
                         ).permitAll()
 
+                        .requestMatchers( "/v3/api-docs/**",
+                                "/swagger-ui/**",
+                                "/swagger-ui.html").permitAll()
+
                         .requestMatchers(
                                 "/api/admin/**"
                         ).authenticated()
