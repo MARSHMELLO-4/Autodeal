@@ -1,4 +1,4 @@
-import { Search, X, RotateCcw, Check, ArrowUpDown } from "lucide-react";
+import { Search, X, RotateCcw, ArrowUpDown } from "lucide-react";
 import type { Dispatch, SetStateAction } from "react";
 import type { filterModel } from "../models/fIltersModels";
 import type { categoryModel } from "../models/categoryModel";
@@ -8,7 +8,7 @@ import {
   type VehicleSortOption,
 } from "../models/vehicleSort";
 import { useLanguage } from "../i18n/useLanguage";
-import type { Translations } from "../i18n/translations";
+// import type { Translations } from "../i18n/translations";
 
 interface FilterPanelProps {
   filters: filterModel;
@@ -16,15 +16,15 @@ interface FilterPanelProps {
   setFilters: Dispatch<SetStateAction<filterModel>>;
 }
 
-const STATUS_OPTIONS: {
-  value: filterModel["status"];
-  labelKey: keyof Translations;
-}[] = [
-  { value: "AVAILABLE", labelKey: "filterAvailable" },
-  { value: "ALL", labelKey: "filterAll" },
-  { value: "RESERVED", labelKey: "reserved" },
-  { value: "SOLD", labelKey: "sold" },
-];
+// const STATUS_OPTIONS: {
+//   value: filterModel["status"];
+//   labelKey: keyof Translations;
+// }[] = [
+//   { value: "AVAILABLE", labelKey: "filterAvailable" },
+//   { value: "ALL", labelKey: "filterAll" },
+//   { value: "RESERVED", labelKey: "reserved" },
+//   { value: "SOLD", labelKey: "sold" },
+// ];
 
 const FilterPanel = ({
   filters,
@@ -148,7 +148,7 @@ const FilterPanel = ({
       </div>
 
       {/* Segmented Status Control (thumb-friendly) */}
-      <div className="grid grid-cols-4 gap-1 rounded-2xl border border-hairedge bg-paper p-1 shadow-xs">
+      {/* <div className="grid grid-cols-4 gap-1 rounded-2xl border border-hairedge bg-paper p-1 shadow-xs">
         {STATUS_OPTIONS.map((option) => {
           const active = filters.status === option.value;
           return (
@@ -175,7 +175,7 @@ const FilterPanel = ({
             </button>
           );
         })}
-      </div>
+      </div> */}
 
       {/* Touch-scrollable Category Chips */}
       <div className="relative -mx-4 px-4 sm:mx-0 sm:px-0">
