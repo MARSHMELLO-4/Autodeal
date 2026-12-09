@@ -29,6 +29,7 @@ public record VehicleDetailResponse(
 		List<VehicleImageResponse> images,
 		List<VehicleDocumentResponse> documents,
 		List<SaleRecordResponse> sales,
+		Integer salePrice,
 		Instant createdAt,
 		Instant updatedAt) implements Serializable {
 }

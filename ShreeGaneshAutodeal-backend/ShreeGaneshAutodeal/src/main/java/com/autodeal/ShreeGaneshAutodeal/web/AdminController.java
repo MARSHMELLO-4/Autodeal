@@ -2,18 +2,7 @@ package com.autodeal.ShreeGaneshAutodeal.web;
 
 import com.autodeal.ShreeGaneshAutodeal.domain.DocumentType;
 import com.autodeal.ShreeGaneshAutodeal.domain.VehicleStatus;
-import com.autodeal.ShreeGaneshAutodeal.dto.AiShareResponse;
-import com.autodeal.ShreeGaneshAutodeal.dto.CategoryRequest;
-import com.autodeal.ShreeGaneshAutodeal.dto.CategoryResponse;
-import com.autodeal.ShreeGaneshAutodeal.dto.SaleRecordRequest;
-import com.autodeal.ShreeGaneshAutodeal.dto.SaleRecordResponse;
-import com.autodeal.ShreeGaneshAutodeal.dto.SalesReportResponse;
-import com.autodeal.ShreeGaneshAutodeal.dto.VehicleDetailResponse;
-import com.autodeal.ShreeGaneshAutodeal.dto.VehicleDocumentResponse;
-import com.autodeal.ShreeGaneshAutodeal.dto.VehicleImageResponse;
-import com.autodeal.ShreeGaneshAutodeal.dto.VehicleRequest;
-import com.autodeal.ShreeGaneshAutodeal.dto.VehicleSummaryResponse;
-import com.autodeal.ShreeGaneshAutodeal.dto.VehicleClickReportResponse;
+import com.autodeal.ShreeGaneshAutodeal.dto.*;
 import com.autodeal.ShreeGaneshAutodeal.service.CategoryService;
 import com.autodeal.ShreeGaneshAutodeal.service.VehicleClickService;
 import com.autodeal.ShreeGaneshAutodeal.service.VehicleService;
@@ -33,6 +22,7 @@ import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -189,6 +179,17 @@ public class AdminController {
 			@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
 			@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to) {
 		return vehicleClickService.report(id, from, to);
+	}
+
+	//function to set the sale price of the vehicle
+	@PutMapping("/update/saleprice/{id}")
+	public ResponseEntity<SalePriceUpdateResponse> updateSalePrice(
+			@PathVariable Long id,
+			@RequestBody SalePriceUpdateRequest salePriceUpdateRequest
+	) {
+		return ResponseEntity.ok(
+				vehicleService.updateSalePrice(id, salePriceUpdateRequest)
+		);
 	}
 
 

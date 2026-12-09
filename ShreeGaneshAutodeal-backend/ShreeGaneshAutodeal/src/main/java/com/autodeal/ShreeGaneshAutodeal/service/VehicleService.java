@@ -8,16 +8,7 @@ import com.autodeal.ShreeGaneshAutodeal.domain.Vehicle;
 import com.autodeal.ShreeGaneshAutodeal.domain.VehicleDocument;
 import com.autodeal.ShreeGaneshAutodeal.domain.VehicleImage;
 import com.autodeal.ShreeGaneshAutodeal.domain.VehicleStatus;
-import com.autodeal.ShreeGaneshAutodeal.dto.SaleRecordRequest;
-import com.autodeal.ShreeGaneshAutodeal.dto.SaleRecordResponse;
-import com.autodeal.ShreeGaneshAutodeal.dto.SalesReportResponse;
-import com.autodeal.ShreeGaneshAutodeal.dto.VehicleDetailResponse;
-import com.autodeal.ShreeGaneshAutodeal.dto.VehicleDocumentResponse;
-import com.autodeal.ShreeGaneshAutodeal.dto.VehicleImageRequest;
-import com.autodeal.ShreeGaneshAutodeal.dto.VehicleImageResponse;
-import com.autodeal.ShreeGaneshAutodeal.dto.VehicleRequest;
-import com.autodeal.ShreeGaneshAutodeal.dto.VehicleSummaryResponse;
-import com.autodeal.ShreeGaneshAutodeal.dto.AiShareResponse;
+import com.autodeal.ShreeGaneshAutodeal.dto.*;
 import com.autodeal.ShreeGaneshAutodeal.repository.*;
 import com.autodeal.ShreeGaneshAutodeal.service.RabitMQ.RabbitmqSender;
 import jakarta.mail.MessagingException;
@@ -409,6 +400,28 @@ public class VehicleService {
 				rows);
 	}
 
+	@Transactional
+	public SalePriceUpdateResponse updateSalePrice(
+			Long id,
+			SalePriceUpdateRequest request) {
+
+		Vehicle vehicle = getEntity(id);
+
+		if (request.getSalePrice() == null) {
+			throw new IllegalArgumentException("Sale price cannot be null");
+		}
+
+		if (request.getSalePrice() < 0) {
+			throw new IllegalArgumentException("Sale price cannot be negative");
+		}
+
+		vehicle.setSalePrice(request.getSalePrice());
+
+		Vehicle updatedVehicle = vehicleRepository.save(vehicle);
+
+		return new SalePriceUpdateResponse("Sale Price Updated Sucessfully");
+	}
+
 	private List<SaleRecord> findSalesForReport(LocalDate fromDate, LocalDate toDate) {
 		if (fromDate != null && toDate != null) {
 			return saleRecordRepository.findReportRowsBetween(fromDate, toDate);
@@ -548,6 +561,7 @@ public class VehicleService {
 						.toList(),
 				documents,
 				sales,
+				vehicle.getSalePrice(),
 				vehicle.getCreatedAt(),
 				vehicle.getUpdatedAt());
 	}

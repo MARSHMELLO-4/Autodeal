@@ -89,6 +89,10 @@ public class Vehicle {
 	@OneToMany(mappedBy = "vehicle", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<SaleRecord> sales = new ArrayList<>();
 
+	//new sale column
+	@Column(name="sale_price", nullable = false)
+	private Integer salePrice = 0; //default value
+
 	@Column(nullable = false, updatable = false)
 	private Instant createdAt;
 
@@ -125,6 +129,10 @@ public class Vehicle {
 	public void addSale(SaleRecord saleRecord) {
 		saleRecord.setVehicle(this);
 		sales.add(saleRecord);
+	}
+
+	public void setSalePrice(Integer salePrice){
+		this.salePrice = salePrice;
 	}
 
 	public Long getId() {
@@ -281,6 +289,10 @@ public class Vehicle {
 
 	public List<SaleRecord> getSales() {
 		return sales;
+	}
+
+	public Integer getSalePrice(){
+		return this.salePrice;
 	}
 
 	public Instant getCreatedAt() {
