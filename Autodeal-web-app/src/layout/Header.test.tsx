@@ -24,8 +24,8 @@ describe("Header component", () => {
     const whatsappLink = screen.getByRole("link", { name: /whatsapp/i });
     const callLink = screen.getByRole("link", { name: /call dealer/i });
 
-    expect(inventoryLink).toHaveAttribute("href", "#inventory");
-    expect(categoriesLink).toHaveAttribute("href", "#categories");
+    expect(inventoryLink).toHaveAttribute("href", "/#inventory");
+    expect(categoriesLink).toHaveAttribute("href", "/#categories");
     expect(whatsappLink).toHaveAttribute("href", expect.stringContaining("wa.me"));
     expect(callLink).toHaveAttribute("href", "tel:+918982883521");
   });
