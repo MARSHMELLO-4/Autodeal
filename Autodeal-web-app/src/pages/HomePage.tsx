@@ -17,9 +17,7 @@ import type { filterModel } from "../models/fIltersModels";
 import type { SingleVehicleModel } from "../models/singleVehicleModel";
 import { DEFAULT_VEHICLE_SORT } from "../models/vehicleSort";
 import SubscribeForm from "../layout/SubscribeForm";
-import OnSaleSection from "../vehicle/OnSaleSection";
 import { useVehicles } from "../hooks/useVehicles";
-import { useOnSaleVehicles } from "../hooks/useOnSaleVehicles";
 import { useInventoryWebSocket } from "../hooks/useInventoryWebSocket";
 import { useReveal } from "../hooks/useReveal";
 import Alert from "@mui/material/Alert";
@@ -45,11 +43,11 @@ export default function HomePage() {
   const [detailLoading, setDetailLoading] = useState(false);
   const [error, setError] = useState("");
   const { vehicles, loading, error: vehicleError } = useVehicles(filters);
-  const {
-    vehicles: onSaleVehicles,
-    loading: onSaleLoading,
-    error: onSaleError,
-  } = useOnSaleVehicles();
+  // const {
+  //   vehicles: onSaleVehicles,
+  //   loading: onSaleLoading,
+  //   error: onSaleError,
+  // } = useOnSaleVehicles();
 
   const PAGE_SIZE = 10;
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
