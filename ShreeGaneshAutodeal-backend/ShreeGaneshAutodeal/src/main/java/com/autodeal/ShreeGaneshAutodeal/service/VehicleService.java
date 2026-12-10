@@ -11,6 +11,7 @@ import com.autodeal.ShreeGaneshAutodeal.domain.VehicleStatus;
 import com.autodeal.ShreeGaneshAutodeal.dto.*;
 import com.autodeal.ShreeGaneshAutodeal.repository.*;
 import com.autodeal.ShreeGaneshAutodeal.service.RabitMQ.RabbitmqSender;
+import com.autodeal.ShreeGaneshAutodeal.service.websockets.VehicleWebSocketService;
 import jakarta.mail.MessagingException;
 import jakarta.persistence.EntityNotFoundException;
 import java.math.BigDecimal;
@@ -49,6 +50,7 @@ public class VehicleService {
 	private final GeminiService geminiService;
 	private final PromoImageService promoImageService;
 	private final NotificationService notificationService; //this service is just for the performance measurement purpose
+	private final VehicleWebSocketService vehicleWebSocketService;
 
 	@Value("${promo.mode:template}")
 	private String promoMode;
@@ -56,7 +58,8 @@ public class VehicleService {
 	public VehicleService(VehicleRepository vehicleRepository, VehicleDocumentRepository documentRepository,
 			SaleRecordRepository saleRecordRepository, CategoryService categoryService, SupabaseStorageService storageService,
 						  VehicleImageRepository vehicleImageRepository, LLMService llmService, RabbitmqSender rabbitmqSender,
-						  GeminiService geminiService, PromoImageService promoImageService, NotificationService notificationService) {
+						  GeminiService geminiService, PromoImageService promoImageService, NotificationService notificationService,
+						  VehicleWebSocketService vehicleWebSocketService) {
 		this.vehicleRepository = vehicleRepository;
 		this.documentRepository = documentRepository;
 		this.saleRecordRepository = saleRecordRepository;
@@ -68,6 +71,7 @@ public class VehicleService {
 		this.geminiService = geminiService;
 		this.promoImageService = promoImageService;
 		this.notificationService = notificationService;
+		this.vehicleWebSocketService = vehicleWebSocketService;
 	}
 
 	@Transactional(readOnly = true)
@@ -80,6 +84,29 @@ public class VehicleService {
 				: PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(), Sort.by(Sort.Direction.DESC, "updatedAt"));
 		return vehicleRepository.findAll(
 				VehicleSpecifications.matches(search, categorySlug, status, minPrice, maxPrice),
+				effectivePageable)
+				.map(VehicleService::toSummary);
+	}
+
+	@Transactional(readOnly = true)
+	public Page<VehicleSummaryResponse> searchPublic(String search, String categorySlug, VehicleStatus status,
+			BigDecimal minPrice, BigDecimal maxPrice, Pageable pageable) {
+		Pageable effectivePageable = pageable.getSort().isSorted()
+				? pageable
+				: PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(), Sort.by(Sort.Direction.DESC, "updatedAt"));
+		return vehicleRepository.findAll(
+				VehicleSpecifications.matchesPublic(search, categorySlug, status, minPrice, maxPrice),
+				effectivePageable)
+				.map(VehicleService::toSummary);
+	}
+
+	@Transactional(readOnly = true)
+	public Page<VehicleSummaryResponse> searchOnSale(String search, String categorySlug, Pageable pageable) {
+		Pageable effectivePageable = pageable.getSort().isSorted()
+				? pageable
+				: PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(), Sort.by(Sort.Direction.DESC, "updatedAt"));
+		return vehicleRepository.findAll(
+				VehicleSpecifications.matchesOnSale(search, categorySlug),
 				effectivePageable)
 				.map(VehicleService::toSummary);
 	}
@@ -401,6 +428,11 @@ public class VehicleService {
 	}
 
 	@Transactional
+	@Caching(evict = {
+			@CacheEvict(cacheNames = CacheNames.VEHICLE_SEARCHES, allEntries = true),
+			@CacheEvict(cacheNames = CacheNames.PUBLIC_VEHICLE_DETAILS, key = "#id"),
+			@CacheEvict(cacheNames = CacheNames.ADMIN_VEHICLE_DETAILS, key = "#id")
+	})
 	public SalePriceUpdateResponse updateSalePrice(
 			Long id,
 			SalePriceUpdateRequest request) {
@@ -418,6 +450,7 @@ public class VehicleService {
 		vehicle.setSalePrice(request.getSalePrice());
 
 		Vehicle updatedVehicle = vehicleRepository.save(vehicle);
+		sendPostCommit(() -> vehicleWebSocketService.publishVehicleUpdated(updatedVehicle.getId()));
 
 		return new SalePriceUpdateResponse("Sale Price Updated Sucessfully");
 	}
@@ -522,6 +555,7 @@ public class VehicleService {
 				vehicle.getKilometersDriven(),
 				vehicle.getFuelType(),
 				vehicle.getPrice(),
+				vehicle.getSalePrice(),
 				vehicle.getStatus(),
 				CategoryService.toResponse(vehicle.getCategory()),
 				vehicle.getThumbnailUrl(),

@@ -52,8 +52,17 @@ public class CatalogController {
 			@RequestParam(required = false) BigDecimal maxPrice,
 			@RequestParam(required = false) String sortBy,
 			@PageableDefault(size = 24) Pageable pageable) {
-		return vehicleService.search(
+		return vehicleService.searchPublic(
 				search, category, status, minPrice, maxPrice, VehicleSort.apply(pageable, sortBy));
+	}
+
+	@GetMapping("/vehicles/on-sale")
+	public Page<VehicleSummaryResponse> onSaleVehicles(
+			@RequestParam(required = false) String search,
+			@RequestParam(required = false) String category,
+			@RequestParam(required = false) String sortBy,
+			@PageableDefault(size = 24) Pageable pageable) {
+		return vehicleService.searchOnSale(search, category, VehicleSort.apply(pageable, sortBy));
 	}
 
 	@GetMapping("/vehicles/{id}")

@@ -15,6 +15,7 @@ public record VehicleSummaryResponse(
 		Integer kilometersDriven,
 		FuelType fuelType,
 		BigDecimal price,
+		Integer salePrice,
 		VehicleStatus status,
 		CategoryResponse category,
 		String thumbnailUrl,

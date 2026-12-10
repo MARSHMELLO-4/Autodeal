@@ -41,6 +41,18 @@ public class VehicleWebSocketService {
                 event
         );
     }
+    public void publishVehicleUpdated(Long vehicleId){
+        WebSocketVehicleEvent event =
+                new WebSocketVehicleEvent(
+                        "VEHICLE_UPDATED",
+                        vehicleId
+                );
+
+        messagingTemplate.convertAndSend(
+                "/topic/inventory",
+                event
+        );
+    }
 
 
 }

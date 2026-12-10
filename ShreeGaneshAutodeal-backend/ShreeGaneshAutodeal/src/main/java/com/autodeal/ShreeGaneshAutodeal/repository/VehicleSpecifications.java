@@ -21,6 +21,25 @@ public final class VehicleSpecifications {
 				hasMaxPrice(maxPrice));
 	}
 
+	public static Specification<Vehicle> matchesPublic(String search, String categorySlug, VehicleStatus status,
+			BigDecimal minPrice, BigDecimal maxPrice) {
+		return Specification.allOf(
+				hasSearch(search),
+				hasCategory(categorySlug),
+				hasPublicStatus(status),
+				hasMinPrice(minPrice),
+				hasMaxPrice(maxPrice));
+	}
+
+	public static Specification<Vehicle> matchesOnSale(String search, String categorySlug) {
+		return Specification.allOf(
+				hasSearch(search),
+				hasCategory(categorySlug),
+				(root, query, cb) -> cb.and(
+						cb.notEqual(root.get("status"), VehicleStatus.SOLD),
+						cb.greaterThan(root.get("salePrice"), 0)));
+	}
+
 	private static Specification<Vehicle> hasSearch(String search) {
 		return (root, query, cb) -> {
 			if (search == null || search.isBlank()) {
@@ -50,6 +69,18 @@ public final class VehicleSpecifications {
 
 	private static Specification<Vehicle> hasStatus(VehicleStatus status) {
 		return (root, query, cb) -> status == null ? cb.conjunction() : cb.equal(root.get("status"), status);
+	}
+
+	private static Specification<Vehicle> hasPublicStatus(VehicleStatus status) {
+		return (root, query, cb) -> {
+			if (status == VehicleStatus.SOLD) {
+				return cb.disjunction();
+			}
+			if (status == null) {
+				return cb.notEqual(root.get("status"), VehicleStatus.SOLD);
+			}
+			return cb.equal(root.get("status"), status);
+		};
 	}
 
 	private static Specification<Vehicle> hasMinPrice(BigDecimal minPrice) {
