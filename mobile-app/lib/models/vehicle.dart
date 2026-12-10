@@ -14,6 +14,7 @@ class Vehicle {
     required this.fuelType,
     required this.price,
     required this.status,
+    this.salePrice = 0,
     this.registrationNumber,
     this.variantName,
     this.registrationYear,
@@ -35,6 +36,7 @@ class Vehicle {
   final int kilometersDriven;
   final String fuelType;
   final double price;
+  final double salePrice;
   final String status;
   final String? registrationNumber;
   final String? variantName;
@@ -58,6 +60,7 @@ class Vehicle {
       kilometersDriven: toInt(json['kilometersDriven']),
       fuelType: json['fuelType']?.toString() ?? 'PETROL',
       price: toDouble(json['price']),
+      salePrice: toDouble(json['salePrice']),
       status: json['status']?.toString() ?? 'AVAILABLE',
       registrationNumber: json['registrationNumber']?.toString(),
       variantName: json['variantName']?.toString(),

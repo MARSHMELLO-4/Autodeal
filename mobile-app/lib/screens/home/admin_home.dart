@@ -4,6 +4,7 @@ import 'package:shree_ganesh_autodeal_admin/core/constants/colors.dart';
 import 'package:shree_ganesh_autodeal_admin/core/theme/app_theme.dart';
 import 'package:shree_ganesh_autodeal_admin/screens/inventory/inventory_page.dart';
 import 'package:shree_ganesh_autodeal_admin/screens/reports/reports_page.dart';
+import 'package:shree_ganesh_autodeal_admin/screens/sales/on_sale_page.dart';
 import 'package:shree_ganesh_autodeal_admin/screens/vehicle/vehicle_form_screen.dart';
 import 'package:shree_ganesh_autodeal_admin/services/api_client.dart';
 
@@ -30,6 +31,7 @@ class _AdminHomeState extends State<AdminHome> {
     return switch (index) {
       0 => InventoryPage(api: api),
       1 => VehicleFormScreen(api: api),
+      2 => OnSalePage(api: api),
       _ => ReportsPage(api: api),
     };
   }
@@ -171,6 +173,11 @@ class _AdminHomeState extends State<AdminHome> {
             icon: Icon(Icons.add_circle_outline),
             selectedIcon: Icon(Icons.add_circle),
             label: 'Add',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.local_offer_outlined),
+            selectedIcon: Icon(Icons.local_offer),
+            label: 'On Sale',
           ),
           NavigationDestination(
             icon: Icon(Icons.insights_outlined),

@@ -304,6 +304,9 @@ Widget _buildGallery(BuildContext context, Vehicle vehicle, int selectedImage,
 }
 
 Widget _buildHeading(BuildContext context, Vehicle vehicle) {
+  final hasSale = vehicle.salePrice > 0;
+  final effectivePrice = hasSale ? vehicle.salePrice : vehicle.price;
+
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -338,16 +341,78 @@ Widget _buildHeading(BuildContext context, Vehicle vehicle) {
         ],
       ),
       const SizedBox(height: 10),
-      Text(
-        currencyFormat.format(vehicle.price),
-        style: TextStyle(
-          fontSize: 24,
-          fontWeight: FontWeight.w900,
-          foreground: Paint()
-            ..shader = AppColors.brandGradient.createShader(
-              const Rect.fromLTWH(0, 0, 220, 44),
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (hasSale) ...[
+                Row(
+                  children: [
+                    const Text(
+                      'SALE PRICE',
+                      style: TextStyle(
+                        fontSize: 9,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 1.2,
+                        color: AppColors.moss,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.redSoft,
+                        borderRadius: BorderRadius.circular(4),
+                        border: Border.all(color: AppColors.maroon200),
+                      ),
+                      child: const Text(
+                        'SALE',
+                        style: TextStyle(
+                          fontSize: 8,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 0.6,
+                          color: AppColors.red,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 2),
+              ],
+              Text(
+                currencyFormat.format(effectivePrice),
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.w900,
+                  foreground: Paint()
+                    ..shader = AppColors.brandGradient.createShader(
+                      const Rect.fromLTWH(0, 0, 220, 44),
+                    ),
+                ),
+              ),
+            ],
+          ),
+          if (hasSale) ...[
+            const SizedBox(width: 10),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Text(
+                currencyFormat.format(vehicle.price),
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.moss,
+                  decoration: TextDecoration.lineThrough,
+                ),
+              ),
             ),
-        ),
+          ],
+        ],
       ),
     ],
   );

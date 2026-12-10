@@ -10,15 +10,20 @@ class VehicleCard extends StatelessWidget {
     required this.vehicle,
     required this.onTap,
     required this.onAiShare,
+    required this.onUpdateSalePrice,
     super.key,
   });
 
   final Vehicle vehicle;
   final VoidCallback onTap;
   final VoidCallback onAiShare;
+  final VoidCallback onUpdateSalePrice;
 
   @override
   Widget build(BuildContext context) {
+    final hasSale = vehicle.salePrice > 0;
+    final effectivePrice = hasSale ? vehicle.salePrice : vehicle.price;
+
     return Material(
       color: Colors.white,
       borderRadius: BorderRadius.circular(AppTheme.radiusMd + 2),
@@ -113,17 +118,60 @@ class VehicleCard extends StatelessWidget {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text(
-                              'PRICE',
-                              style: TextStyle(
-                                fontSize: 9,
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: 1.2,
-                                color: AppColors.moss,
-                              ),
+                            Row(
+                              children: [
+                                Text(
+                                  hasSale ? 'SALE PRICE' : 'PRICE',
+                                  style: const TextStyle(
+                                    fontSize: 9,
+                                    fontWeight: FontWeight.w800,
+                                    letterSpacing: 1.2,
+                                    color: AppColors.moss,
+                                  ),
+                                ),
+                                if (hasSale) ...[
+                                  const SizedBox(width: 6),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 5,
+                                      vertical: 1.5,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.redSoft,
+                                      borderRadius: BorderRadius.circular(4),
+                                      border: Border.all(
+                                        color: AppColors.maroon200,
+                                      ),
+                                    ),
+                                    child: const Text(
+                                      'SALE',
+                                      style: TextStyle(
+                                        fontSize: 8,
+                                        fontWeight: FontWeight.w900,
+                                        letterSpacing: 0.6,
+                                        color: AppColors.red,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ],
                             ),
+                            if (hasSale)
+                              Text(
+                                currencyFormat.format(vehicle.price),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.moss,
+                                  decoration: TextDecoration.lineThrough,
+                                ),
+                              ),
                             Text(
-                              currencyFormat.format(vehicle.price),
+                              currencyFormat.format(effectivePrice),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 fontSize: 17,
                                 fontWeight: FontWeight.w900,
@@ -157,10 +205,14 @@ class VehicleCard extends StatelessWidget {
                         onTap: onAiShare,
                       ),
                       const SizedBox(height: 14),
-                      const Icon(
-                        Icons.chevron_right_rounded,
-                        size: 22,
-                        color: AppColors.hairedge,
+                      _actionButton(
+                        icon: Icons.local_offer_outlined,
+                        color: AppColors.crimson,
+                        badge: '₹',
+                        tooltip: hasSale
+                            ? 'Update sale price'
+                            : 'Add sale price',
+                        onTap: onUpdateSalePrice,
                       ),
                     ],
                   ),

@@ -144,6 +144,18 @@ class ApiClient {
     }
   }
 
+  Future<void> updateSalePrice(int id, int salePrice) async {
+    try {
+      await _send(
+        'PUT',
+        '/api/admin/update/saleprice/$id',
+        {'salePrice': salePrice},
+      );
+    } catch (e) {
+      throw _handleException(e, 'Unable to update sale price');
+    }
+  }
+
 
 
   Future<void> uploadDocument({

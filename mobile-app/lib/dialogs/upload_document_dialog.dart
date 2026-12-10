@@ -92,14 +92,13 @@ Future<void> uploadDocumentFlow(
     filePath = image.path;
     fileName = image.name;
   } else {
-    final result = await FilePicker.pickFiles(
-      withData: false,
-    );
+    final files = await FilePicker.pickFiles();
 
-    final file = result?.files.single;
-    if (file?.path == null) return;
+    if (files.isEmpty) return;
+    final file = files.first;
+    if (file.path == null) return;
 
-    filePath = file!.path!;
+    filePath = file.path!;
     fileName = file.name;
   }
 

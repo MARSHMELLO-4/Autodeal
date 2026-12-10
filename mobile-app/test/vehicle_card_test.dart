@@ -28,6 +28,7 @@ void main() {
                 vehicle: vehicle,
                 onTap: () {},
                 onAiShare: () {},
+                onUpdateSalePrice: () {},
               ),
             ),
           ),
@@ -37,6 +38,47 @@ void main() {
       expect(find.text('Honda Shine 125'), findsAtLeastNWidgets(1));
       expect(find.text('Rs. 65,000'), findsAtLeastNWidgets(1));
       expect(find.text('AVAILABLE'), findsAtLeastNWidgets(1));
+      expect(find.text('SALE'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'VehicleCard shows sale price when a sale price is set',
+    (WidgetTester tester) async {
+      final vehicle = Vehicle(
+        id: 2,
+        title: 'Honda Activa 6G',
+        brand: 'Honda',
+        modelName: 'Activa',
+        manufactureYear: 2022,
+        kilometersDriven: 9000,
+        fuelType: 'PETROL',
+        price: 72000,
+        salePrice: 68000,
+        status: 'AVAILABLE',
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: ListView(
+              children: [
+                VehicleCard(
+                  vehicle: vehicle,
+                  onTap: () {},
+                  onAiShare: () {},
+                  onUpdateSalePrice: () {},
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      expect(find.text('SALE PRICE'), findsOneWidget);
+      expect(find.text('SALE'), findsOneWidget);
+      expect(find.text('Rs. 68,000'), findsOneWidget);
+      expect(find.text('Rs. 72,000'), findsOneWidget);
     },
   );
 }
