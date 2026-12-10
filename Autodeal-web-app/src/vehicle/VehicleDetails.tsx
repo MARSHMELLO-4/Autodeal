@@ -161,6 +161,9 @@ const VehicleDetails = ({ vehicle }: VehicleDetailsProps) => {
 
   const { t } = useLanguage();
 
+  const hasSale = vehicle.salePrice > 0;
+  const effectivePrice = hasSale ? vehicle.salePrice : vehicle.price;
+
   const delay = (ms: number) => ({ "--d": `${ms}ms` } as React.CSSProperties);
 
   return (
@@ -203,6 +206,11 @@ const VehicleDetails = ({ vehicle }: VehicleDetailsProps) => {
               <ShieldCheck size={12} className="text-emerald-600" />
               {t("verified")}
             </span>
+            {hasSale && (
+              <span className="rounded-full bg-gradient-to-br from-red-600 to-maroon-700 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-xs">
+                {t("sale")}
+              </span>
+            )}
           </div>
 
           {/* Previous / Next Arrows */}
@@ -231,10 +239,15 @@ const VehicleDetails = ({ vehicle }: VehicleDetailsProps) => {
           {/* Price Overlay */}
           <div className="absolute bottom-3 left-3">
             <p className="text-[10px] font-bold uppercase tracking-widest text-white/80">
-              {t("listedPrice")}
+              {hasSale ? t("salePrice") : t("listedPrice")}
             </p>
+            {hasSale && (
+              <p className="text-sm font-semibold text-white/60 line-through">
+                {formatPrice(vehicle.price)}
+              </p>
+            )}
             <p className="text-2xl sm:text-3xl font-black text-white drop-shadow-xs">
-              {formatPrice(vehicle.price)}
+              {formatPrice(effectivePrice)}
             </p>
           </div>
         </div>

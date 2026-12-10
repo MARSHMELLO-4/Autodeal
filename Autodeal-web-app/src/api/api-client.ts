@@ -44,6 +44,18 @@ export function getVehicles(filters: {
   return request(`/api/catalog/vehicles?${params.toString()}`);
 }
 
+export function getOnSaleVehicles(filters?: {
+  search?: string;
+  category?: string;
+  sort?: VehicleSortOption;
+}): Promise<PageResponse<VehicleModel>> {
+  const params = new URLSearchParams({ page: "0", size: "60" });
+  if (filters?.search) params.set("search", filters.search);
+  if (filters?.category) params.set("category", filters.category);
+  if (filters?.sort) params.set("sortBy", filters.sort);
+  return request(`/api/catalog/vehicles/on-sale?${params.toString()}`);
+}
+
 export function getVehicle(id: string): Promise<SingleVehicleModel> {
   return request(`/api/catalog/vehicles/${id}`);
 }

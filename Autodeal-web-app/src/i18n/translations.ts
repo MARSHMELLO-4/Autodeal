@@ -58,6 +58,12 @@ export interface Translations {
   showingCount: string;
   of: string;
 
+  // On Sale
+  onSaleSection: string;
+  onSaleSubtitle: string;
+  noOnSaleBikes: string;
+  noOnSaleSub: string;
+
   // Empty State & Errors
   noBikesFound: string;
   noBikesSub: string;
@@ -71,6 +77,8 @@ export interface Translations {
   statusSold: string;
   verified: string;
   priceLabel: string;
+  sale: string;
+  salePrice: string;
   viewDetails: string;
   km: string;
   year: string;
@@ -179,6 +187,12 @@ export const translations: Record<Language, Translations> = {
     showingCount: "Showing",
     of: "of",
 
+    // On Sale
+    onSaleSection: "Bikes On Sale",
+    onSaleSubtitle: "Limited-time deals on selected bikes",
+    noOnSaleBikes: "No bikes on sale right now",
+    noOnSaleSub: "Check back soon - new offers are added regularly.",
+
     // Empty State & Errors
     noBikesFound: "No motorcycles found",
     noBikesSub: "Try adjusting your search terms or select another category above.",
@@ -192,6 +206,8 @@ export const translations: Record<Language, Translations> = {
     statusSold: "SOLD",
     verified: "Verified",
     priceLabel: "Price",
+    sale: "Sale",
+    salePrice: "Sale Price",
     viewDetails: "View Details",
     km: "km",
     year: "Year",
@@ -294,9 +310,15 @@ export const translations: Record<Language, Translations> = {
     sortTitleAZ: "नाम: A से Z",
 
     // Pagination
-    loadMore: "और बाइक्स देखें",
-    showingCount: "दिखाई जा रही",
-    of: "में से",
+    loadMore: "Aur bikes dekhein",
+    showingCount: "Dikh rahe hain",
+    of: "mein se",
+
+    // On Sale
+    onSaleSection: "Sale par bikes",
+    onSaleSubtitle: "Chuni hui bikes par limited-time offers",
+    noOnSaleBikes: "Abhi koi bike sale par nahi hai",
+    noOnSaleSub: "Jald wapas dekhein - naye offers aate rehte hain.",
 
     // Empty State & Errors
     noBikesFound: "कोई मोटरसाइकिल नहीं मिली",
@@ -311,6 +333,8 @@ export const translations: Record<Language, Translations> = {
     statusSold: "बिक चुकी",
     verified: "सत्यापित",
     priceLabel: "Price",
+    sale: "सेल",
+    salePrice: "सेल मूल्य",
     viewDetails: "View Details",
     km: "किमी",
     year: "वर्ष",

@@ -13,6 +13,7 @@ export interface VehicleModel {
   status: "AVAILABLE" | "RESERVED" | "SOLD";
   category: categoryModel;
   thumbnailUrl: string | null;
+  salePrice: number;
   location: string;
   updatedAt: string;
 }

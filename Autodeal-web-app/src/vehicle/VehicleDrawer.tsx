@@ -118,7 +118,7 @@ const VehicleDrawer = ({
                     ? buildWhatsAppUrl(
                         vehicle.title,
                         vehicle.manufactureYear,
-                        vehicle.price,
+                        vehicle.salePrice > 0 ? vehicle.salePrice : vehicle.price,
                         language,
                       )
                     : "#"

@@ -13,6 +13,7 @@ describe("VehicleCard component", () => {
     kilometersDriven: 8500,
     fuelType: "PETROL",
     price: 165000,
+    salePrice: 0,
     status: "AVAILABLE",
     category: {
       id: 1,
@@ -193,5 +194,28 @@ describe("VehicleCard component", () => {
     expect(priceLabel).toBeInTheDocument();
     expect(priceLabel).toHaveClass("text-[10px]");
     expect(priceLabel).toHaveClass("uppercase");
+  });
+
+  it("should show sale price and badge when salePrice is set", () => {
+    const onOpen = vi.fn();
+    render(
+      <VehicleCard
+        vehicle={{ ...mockVehicle, salePrice: 150000 }}
+        onOpen={onOpen}
+      />
+    );
+
+    expect(screen.getByText("Sale Price")).toBeInTheDocument();
+    expect(screen.getByText("Sale")).toBeInTheDocument();
+    expect(screen.getByText("₹1,50,000")).toBeInTheDocument();
+    expect(screen.getByText("₹1,65,000")).toBeInTheDocument();
+  });
+
+  it("should not show sale details when salePrice is zero", () => {
+    const onOpen = vi.fn();
+    render(<VehicleCard vehicle={mockVehicle} onOpen={onOpen} />);
+
+    expect(screen.queryByText("Sale")).not.toBeInTheDocument();
+    expect(screen.queryByText("Sale Price")).not.toBeInTheDocument();
   });
 });

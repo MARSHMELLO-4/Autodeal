@@ -35,10 +35,11 @@ const Header = ({ onOpenSubscribe }: HeaderProps) => {
   }, []);
 
   const navItems = [
-    { label: t("inventory"), href: "#inventory" },
-    { label: t("categories"), href: "#categories" },
-    { label: t("whyUs"), href: "#why-us" },
-    { label: t("contact"), href: "#contact" },
+    { label: t("inventory"), href: "/#inventory" },
+    { label: t("onSaleSection"), href: "/on-sale" },
+    { label: t("categories"), href: "/#categories" },
+    { label: t("whyUs"), href: "/#why-us" },
+    { label: t("contact"), href: "/#contact" },
   ];
 
   return (

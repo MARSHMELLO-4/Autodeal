@@ -1,4 +1,3 @@
-import { useEffect, useRef } from "react";
 import { getVehicle, getVehicles } from "../api/api-client";
 import { connectInventoryWebSocket } from "../api/websockets/connect-ws";
 import type { filterModel } from "../models/fIltersModels";
@@ -10,9 +9,12 @@ import {
   vehicleUpserted,
 } from "../store/vehiclesSlice";
 import { vehicleMatchesFilters } from "../utils/vehicleFilters";
+import { useEffect, useRef } from "react";
 
-export function useInventoryWebSocket(filters: filterModel, 
-  setShowVehicleAddedAlert : React.Dispatch<React.SetStateAction<boolean>>) {
+export function useInventoryWebSocket(
+  filters: filterModel,
+  setShowVehicleAddedAlert: React.Dispatch<React.SetStateAction<boolean>>,
+) {
   const dispatch = useAppDispatch();
   const filtersRef = useRef(filters);
 
@@ -27,8 +29,7 @@ export function useInventoryWebSocket(filters: filterModel,
         return;
       }
 
-      //if the event type if the vehicle added then we have to show the alert 
-      if(event.type === "VEHICLE_CREATED"){
+      if (event.type === "VEHICLE_CREATED") {
         setShowVehicleAddedAlert(true);
       }
 
@@ -55,5 +56,5 @@ export function useInventoryWebSocket(filters: filterModel,
           console.error("Failed to refresh vehicle from inventory event:", error);
         });
     });
-  }, [dispatch]);
+  }, [dispatch, setShowVehicleAddedAlert]);
 }

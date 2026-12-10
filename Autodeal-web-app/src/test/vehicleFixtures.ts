@@ -19,6 +19,7 @@ export function buildVehicle(overrides: Partial<VehicleModel> = {}): VehicleMode
     kilometersDriven: 12000,
     fuelType: "PETROL",
     price: 180000,
+    salePrice: 0,
     status: "AVAILABLE",
     category: mockCategory,
     thumbnailUrl: "https://example.com/classic350.jpg",

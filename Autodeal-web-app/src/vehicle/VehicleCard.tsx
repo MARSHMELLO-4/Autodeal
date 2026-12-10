@@ -21,10 +21,13 @@ const VehicleCard = ({ vehicle, onOpen }: VehicleCardProps) => {
   const [imgReady, setImgReady] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
 
+  const hasSale = vehicle.salePrice > 0;
+  const effectivePrice = hasSale ? vehicle.salePrice : vehicle.price;
+
   const whatsappUrl = buildWhatsAppUrl(
     vehicle.title,
     vehicle.manufactureYear,
-    vehicle.price,
+    effectivePrice,
     language,
   );
 
@@ -90,14 +93,27 @@ const VehicleCard = ({ vehicle, onOpen }: VehicleCardProps) => {
           {vehicle.category.name}
         </div>
 
+        {/* Sale badge */}
+        {hasSale && (
+          <div className="absolute right-3 top-11 rounded-full bg-gradient-to-br from-red-600 to-maroon-700 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-md">
+            {t("sale")}
+          </div>
+        )}
+
         {/* Price */}
         <div className="absolute bottom-3 left-3">
           <p className="text-[10px] font-medium uppercase tracking-widest text-white/70">
-            {t("priceLabel")}
+            {hasSale ? t("salePrice") : t("priceLabel")}
           </p>
 
+          {hasSale && (
+            <p className="text-xs font-semibold text-white/65 line-through">
+              {formatPrice(vehicle.price)}
+            </p>
+          )}
+
           <p className="text-base sm:text-xl font-black text-white drop-shadow-md">
-            {formatPrice(vehicle.price)}
+            {formatPrice(effectivePrice)}
           </p>
         </div>
       </button>
