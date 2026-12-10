@@ -171,7 +171,7 @@ class AdminControllerTest {
 			CategoryResponse cat = new CategoryResponse(1L, "Bikes", "bikes", null, null, null);
 			VehicleSummaryResponse summary = new VehicleSummaryResponse(
 					10L, "Royal Enfield Bullet", "Royal Enfield", "Bullet 350",
-					2021, 15000, FuelType.PETROL, new BigDecimal("150000"),
+					2021, 15000, FuelType.PETROL, new BigDecimal("150000"), 0,
 					VehicleStatus.AVAILABLE, cat, "https://example.com/bullet.jpg", "Delhi", Instant.now());
 
 			when(vehicleService.search(any(), any(), any(), any(), any(), any()))
@@ -191,7 +191,7 @@ class AdminControllerTest {
 					15L, "Yamaha MT-15", "MH12XY1234", "Yamaha", "MT-15", "V2",
 					2023, 2023, 8000, FuelType.PETROL, 1, "Metallic Black",
 					new BigDecimal("160000"), "Great condition", VehicleStatus.AVAILABLE,
-					cat, "https://example.com/mt15.jpg", "Pune", List.of(), List.of(), List.of(),
+					cat, "https://example.com/mt15.jpg", "Pune", List.of(), List.of(), List.of(), 0,
 					Instant.now(), Instant.now());
 
 			when(vehicleService.createAsync(any(VehicleRequest.class))).thenReturn(response);
@@ -235,7 +235,7 @@ class AdminControllerTest {
 					15L, "Yamaha MT-15", "MH12XY1234", "Yamaha", "MT-15", "V2",
 					2023, 2023, 8000, FuelType.PETROL, 1, "Metallic Black",
 					new BigDecimal("160000"), "Great condition", VehicleStatus.AVAILABLE,
-					cat, "https://example.com/mt15.jpg", "Pune", List.of(), List.of(), List.of(),
+					cat, "https://example.com/mt15.jpg", "Pune", List.of(), List.of(), List.of(), 0,
 					Instant.now(), Instant.now());
 
 			when(vehicleService.getAdminDetail(15L)).thenReturn(response);
@@ -254,7 +254,7 @@ class AdminControllerTest {
 					15L, "Yamaha MT-15 Updated", "MH12XY1234", "Yamaha", "MT-15", "V2",
 					2023, 2023, 9000, FuelType.PETROL, 1, "Metallic Black",
 					new BigDecimal("155000"), "Updated condition", VehicleStatus.AVAILABLE,
-					cat, "https://example.com/mt15.jpg", "Pune", List.of(), List.of(), List.of(),
+					cat, "https://example.com/mt15.jpg", "Pune", List.of(), List.of(), List.of(), 0,
 					Instant.now(), Instant.now());
 
 			when(vehicleService.update(eq(15L), any(VehicleRequest.class))).thenReturn(response);

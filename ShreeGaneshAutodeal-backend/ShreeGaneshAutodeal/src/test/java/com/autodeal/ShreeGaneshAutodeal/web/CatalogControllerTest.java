@@ -82,7 +82,7 @@ class CatalogControllerTest {
 		CategoryResponse cat = new CategoryResponse(1L, "Scooters", "scooters", null, null, null);
 		VehicleSummaryResponse summary = new VehicleSummaryResponse(
 				10L, "TVS Jupiter", "TVS", "Jupiter 125",
-				2023, 3500, FuelType.PETROL, new BigDecimal("82000"),
+				2023, 3500, FuelType.PETROL, new BigDecimal("82000"), 0,
 				VehicleStatus.AVAILABLE, cat, "https://example.com/jupiter.jpg", "Pune", Instant.now());
 
 		when(vehicleService.search(any(), any(), any(), any(), any(), any()))
@@ -167,7 +167,7 @@ class CatalogControllerTest {
 				10L, "TVS Jupiter", null, "TVS", "Jupiter 125", "Disc",
 				2023, 2023, 3500, FuelType.PETROL, 1, "Grey",
 				new BigDecimal("82000"), "Excellent condition", VehicleStatus.AVAILABLE,
-				cat, "https://example.com/jupiter.jpg", "Pune", List.of(), List.of(), List.of(),
+				cat, "https://example.com/jupiter.jpg", "Pune", List.of(), List.of(), List.of(), 0,
 				Instant.now(), Instant.now());
 
 		when(vehicleService.getPublicDetail(10L)).thenReturn(response);
