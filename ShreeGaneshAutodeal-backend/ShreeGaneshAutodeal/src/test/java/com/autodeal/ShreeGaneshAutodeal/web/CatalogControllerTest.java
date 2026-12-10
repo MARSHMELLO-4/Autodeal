@@ -85,7 +85,7 @@ class CatalogControllerTest {
 				2023, 3500, FuelType.PETROL, new BigDecimal("82000"), 0,
 				VehicleStatus.AVAILABLE, cat, "https://example.com/jupiter.jpg", "Pune", Instant.now());
 
-		when(vehicleService.search(any(), any(), any(), any(), any(), any()))
+		when(vehicleService.searchPublic(any(), any(), any(), any(), any(), any()))
 				.thenReturn(new PageImpl<>(List.of(summary), PageRequest.of(0, 24), 1));
 
 		mockMvc.perform(get("/api/catalog/vehicles")
@@ -99,7 +99,7 @@ class CatalogControllerTest {
 	@Test
 	@DisplayName("GET /api/catalog/vehicles should apply sortBy whitelist")
 	void shouldApplySortBy() throws Exception {
-		when(vehicleService.search(any(), any(), any(), any(), any(), any()))
+		when(vehicleService.searchPublic(any(), any(), any(), any(), any(), any()))
 				.thenReturn(new PageImpl<>(List.of(), PageRequest.of(0, 24), 0));
 
 		mockMvc.perform(get("/api/catalog/vehicles")
@@ -107,7 +107,7 @@ class CatalogControllerTest {
 				.andExpect(status().isOk());
 
 		ArgumentCaptor<Pageable> captor = ArgumentCaptor.forClass(Pageable.class);
-		verify(vehicleService).search(any(), any(), any(), any(), any(), captor.capture());
+		verify(vehicleService).searchPublic(any(), any(), any(), any(), any(), captor.capture());
 
 		Pageable pageable = captor.getValue();
 		org.assertj.core.api.Assertions.assertThat(pageable.getSort().getOrderFor("price"))
@@ -120,7 +120,7 @@ class CatalogControllerTest {
 	@Test
 	@DisplayName("GET /api/catalog/vehicles should fall back to newest for unknown sortBy")
 	void shouldFallBackToDefaultSort() throws Exception {
-		when(vehicleService.search(any(), any(), any(), any(), any(), any()))
+		when(vehicleService.searchPublic(any(), any(), any(), any(), any(), any()))
 				.thenReturn(new PageImpl<>(List.of(), PageRequest.of(0, 24), 0));
 
 		mockMvc.perform(get("/api/catalog/vehicles")
@@ -128,7 +128,7 @@ class CatalogControllerTest {
 				.andExpect(status().isOk());
 
 		ArgumentCaptor<Pageable> captor = ArgumentCaptor.forClass(Pageable.class);
-		verify(vehicleService).search(any(), any(), any(), any(), any(), captor.capture());
+		verify(vehicleService).searchPublic(any(), any(), any(), any(), any(), captor.capture());
 
 		org.assertj.core.api.Assertions.assertThat(captor.getValue().getSort().getOrderFor("createdAt"))
 				.isNotNull();
